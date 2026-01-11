@@ -100,7 +100,6 @@ function initNavbarScroll() {
 
     let lastScrollTop = 0;
     const scrollThreshold = 50;
-    let isNavbarHidden = false;
 
     window.addEventListener('scroll', () => {
         const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -108,12 +107,10 @@ function initNavbarScroll() {
         // Always show navbar when at the top
         if (currentScrollTop <= 0) {
             navbar.classList.remove('navbar-hidden');
-            isNavbarHidden = false;
+            lastScrollTop = currentScrollTop;
             return;
         }
 
-        // Calculate scroll direction
-        const scrollDirection = currentScrollTop > lastScrollTop ? 'down' : 'up';
         const scrollDistance = Math.abs(currentScrollTop - lastScrollTop);
 
         // Only react if significant scroll movement
@@ -122,15 +119,14 @@ function initNavbarScroll() {
             return;
         }
 
-        // Hide navbar when scrolling down past threshold
-        if (scrollDirection === 'down' && currentScrollTop > scrollThreshold && !isNavbarHidden) {
+        const isScrollingDown = currentScrollTop > lastScrollTop;
+        const isHidden = navbar.classList.contains('navbar-hidden');
+
+        // Hide when scrolling down past threshold, show when scrolling up
+        if (isScrollingDown && currentScrollTop > scrollThreshold && !isHidden) {
             navbar.classList.add('navbar-hidden');
-            isNavbarHidden = true;
-        }
-        // Show navbar when scrolling up
-        else if (scrollDirection === 'up' && isNavbarHidden) {
+        } else if (!isScrollingDown && isHidden) {
             navbar.classList.remove('navbar-hidden');
-            isNavbarHidden = false;
         }
 
         lastScrollTop = currentScrollTop;

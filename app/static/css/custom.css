@@ -74,10 +74,8 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--shadow-elegant);
     padding: 16px 0;
     position: fixed;
+    inset-inline: 0;
     top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
     z-index: 1000;
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform;
