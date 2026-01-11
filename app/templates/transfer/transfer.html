@@ -2,12 +2,18 @@
 
 {% block title %}Transfer Inventory - Jewelry Inventory{% endblock %}
 
+{% block extra_css %}
+<style>
+.hidden { display: none !important; }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center animate-in">
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header">
-                <h4><i class="bi bi-arrow-left-right"></i> Transfer Inventory</h4>
+                <h4><i class="bi bi-arrow-left-right icon-gold"></i> Transfer Inventory</h4>
             </div>
             <div class="card-body">
                 <!-- Scanner Input -->
@@ -23,7 +29,7 @@
                 </div>
 
                 <!-- Item Preview (hidden by default) -->
-                <div id="item-preview" class="alert alert-info" style="display: none;">
+                <div id="item-preview" class="alert alert-info hidden">
                     <h5><i class="bi bi-box-seam"></i> Item Details</h5>
                     <table class="table table-borderless mb-0">
                         <tr>
@@ -50,7 +56,7 @@
                 </div>
 
                 <!-- Transfer Form (hidden by default) -->
-                <form id="transfer-form" style="display: none;">
+                <form id="transfer-form" class="hidden">
                     <input type="hidden" id="transfer-serial" name="serial_number">
                     <input type="hidden" id="transfer-from" name="from_location">
 
@@ -84,9 +90,9 @@
             </div>
         </div>
 
-        <div class="card mt-3">
+        <div class="card mt-3 animate-in delay-1">
             <div class="card-header">
-                <h5><i class="bi bi-info-circle"></i> Transfer Instructions</h5>
+                <h5><i class="bi bi-info-circle icon-gold"></i> Transfer Instructions</h5>
             </div>
             <div class="card-body">
                 <ol>
@@ -131,12 +137,12 @@ async function lookupItem() {
             document.getElementById('transfer-from').value = result.location;
 
             // Show preview and form
-            document.getElementById('item-preview').style.display = 'block';
-            document.getElementById('transfer-form').style.display = 'block';
+            document.getElementById('item-preview').classList.remove('hidden');
+            document.getElementById('transfer-form').classList.remove('hidden');
         } else {
             alert('Error: ' + result.error);
-            document.getElementById('item-preview').style.display = 'none';
-            document.getElementById('transfer-form').style.display = 'none';
+            document.getElementById('item-preview').classList.add('hidden');
+            document.getElementById('transfer-form').classList.add('hidden');
         }
     } catch (error) {
         alert('Error: ' + error.message);
@@ -164,8 +170,8 @@ document.getElementById('transfer-form').addEventListener('submit', async functi
             alert(result.message);
             // Reset form
             document.getElementById('scan-input').value = '';
-            document.getElementById('item-preview').style.display = 'none';
-            document.getElementById('transfer-form').style.display = 'none';
+            document.getElementById('item-preview').classList.add('hidden');
+            document.getElementById('transfer-form').classList.add('hidden');
             document.getElementById('scan-input').focus();
         } else {
             alert('Error: ' + result.error);
@@ -173,11 +179,6 @@ document.getElementById('transfer-form').addEventListener('submit', async functi
     } catch (error) {
         alert('Error: ' + error.message);
     }
-});
-
-// Auto-focus on scan input
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('scan-input').focus();
 });
 </script>
 {% endblock %}

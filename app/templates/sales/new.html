@@ -3,11 +3,11 @@
 {% block title %}New Sale - Jewelry Inventory{% endblock %}
 
 {% block content %}
-<div class="row">
+<div class="row animate-in">
     <div class="col-lg-7">
         <div class="card">
             <div class="card-header">
-                <h4><i class="bi bi-cart-plus"></i> New Sale</h4>
+                <h4><i class="bi bi-cart-plus icon-gold"></i> New Sale</h4>
             </div>
             <div class="card-body">
                 <!-- Scanner Input -->
@@ -46,7 +46,7 @@
                                     <td>{{ item.type }}</td>
                                     <td>{{ item.price|currency }}</td>
                                     <td>
-                                        <button class="btn btn-sm btn-outline-danger"
+                                        <button class="btn btn-sm btn-delete"
                                                 onclick="removeItemFromCart('{{ item.serial_number }}')">
                                             <i class="bi bi-trash"></i>
                                         </button>
@@ -72,10 +72,10 @@
         </div>
     </div>
 
-    <div class="col-lg-5">
+    <div class="col-lg-5 animate-in delay-1">
         <div class="card">
             <div class="card-header">
-                <h5><i class="bi bi-check-circle"></i> Complete Sale</h5>
+                <h5><i class="bi bi-check-circle icon-gold"></i> Complete Sale</h5>
             </div>
             <div class="card-body">
                 <div class="mb-3">
@@ -96,23 +96,23 @@
                 </div>
 
                 <div class="d-grid">
-                    <button class="btn btn-success btn-lg" onclick="completeSale()"
+                    <button class="btn btn-primary btn-lg" onclick="completeSale()"
                             {% if not cart %}disabled{% endif %}>
                         <i class="bi bi-check-circle"></i> Complete Sale
                     </button>
                 </div>
 
                 <div class="mt-3 text-center">
-                    <a href="{{ url_for('sales_bp.list_sales') }}" class="btn btn-outline-secondary">
+                    <a href="{{ url_for('sales_bp.list_sales') }}" class="btn btn-outline-primary">
                         <i class="bi bi-x-circle"></i> Cancel
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="card mt-3">
+        <div class="card mt-3 animate-in delay-2">
             <div class="card-header">
-                <h5><i class="bi bi-info-circle"></i> Scanner Help</h5>
+                <h5><i class="bi bi-info-circle icon-gold"></i> Scanner Help</h5>
             </div>
             <div class="card-body">
                 <ol>

@@ -92,6 +92,52 @@ function initScrollToTop() {
 }
 
 // =====================================================
+// NAVBAR SCROLL BEHAVIOR
+// =====================================================
+function initNavbarScroll() {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+
+    let lastScrollTop = 0;
+    const scrollThreshold = 50;
+    let isNavbarHidden = false;
+
+    window.addEventListener('scroll', () => {
+        const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Always show navbar when at the top
+        if (currentScrollTop <= 0) {
+            navbar.classList.remove('navbar-hidden');
+            isNavbarHidden = false;
+            return;
+        }
+
+        // Calculate scroll direction
+        const scrollDirection = currentScrollTop > lastScrollTop ? 'down' : 'up';
+        const scrollDistance = Math.abs(currentScrollTop - lastScrollTop);
+
+        // Only react if significant scroll movement
+        if (scrollDistance < 5) {
+            lastScrollTop = currentScrollTop;
+            return;
+        }
+
+        // Hide navbar when scrolling down past threshold
+        if (scrollDirection === 'down' && currentScrollTop > scrollThreshold && !isNavbarHidden) {
+            navbar.classList.add('navbar-hidden');
+            isNavbarHidden = true;
+        }
+        // Show navbar when scrolling up
+        else if (scrollDirection === 'up' && isNavbarHidden) {
+            navbar.classList.remove('navbar-hidden');
+            isNavbarHidden = false;
+        }
+
+        lastScrollTop = currentScrollTop;
+    }, { passive: true });
+}
+
+// =====================================================
 // ENHANCED TABLE INTERACTIONS
 // =====================================================
 function initTableInteractions() {
@@ -219,6 +265,7 @@ function initMainContentFade() {
 document.addEventListener('DOMContentLoaded', function() {
     autoFocusScannerInput();
     initScrollToTop();
+    initNavbarScroll();
     initTableInteractions();
     initCardAnimations();
     initSearchBox();
