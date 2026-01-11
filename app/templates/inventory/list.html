@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory List - Jewelry Inventory{% endblock %}
+
+{% block extra_css %}
+<style>
+.action-buttons .btn {
+    margin: 0;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="animate-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-box-seam" style="color: var(--primary-gold-dark);"></i> Inventory Management</h1>
+        <div class="action-buttons">
+            <a href="{{ url_for('inventory_bp.add_inventory') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Item
+            </a>
+            <a href="{{ url_for('inventory_bp.upload_csv') }}" class="btn btn-primary" style="background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);">
+                <i class="bi bi-upload"></i> Upload CSV
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4 animate-in delay-1">
+    <div class="card-header">
+        <h5><i class="bi bi-funnel"></i> Filter & Search</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label for="location" class="form-label">Location</label>
+                <select name="location" id="location" class="form-select">
+                    <option value="">All Locations</option>
+                    {% for loc in locations %}
+                    <option value="{{ loc }}" {% if loc == selected_location %}selected{% endif %}>{{ loc }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="status" class="form-label">Status</label>
+                <select name="status" id="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="In Stock" {% if selected_status == 'In Stock' %}selected{% endif %}>In Stock</option>
+                    <option value="Sold" {% if selected_status == 'Sold' %}selected{% endif %}>Sold</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="category" class="form-label">Category</label>
+                <select name="category" id="category" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="sku" class="form-label">SKU Search</label>
+                <input type="text" name="sku" id="sku" class="form-control" value="{{ sku_search }}" placeholder="Search SKU...">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-funnel"></i> Apply Filters
+                </button>
+                <a href="{{ url_for('inventory_bp.list_inventory') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-x-circle"></i> Clear
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Inventory Table -->
+<div class="card animate-in delay-2">
+    <div class="card-header">
+        <h5><i class="bi bi-list-ul"></i> Inventory Items</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Serial Number</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if inventory %}
+                        {% for item in inventory %}
+                        <tr>
+                            <td><code>{{ item.serial_number }}</code></td>
+                            <td>{{ item.sku }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>{{ item.type }}</td>
+                            <td>{{ item.location }}</td>
+                            <td>
+                                {% if item.status == 'In Stock' %}
+                                    <span class="badge-status badge-status-instock">{{ item.status }}</span>
+                                {% else %}
+                                    <span class="badge-status badge-status-out">{{ item.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ item.price|currency }}</td>
+                            <td>
+                                <a href="{{ url_for('inventory_bp.view_inventory', serial_number=item.serial_number) }}"
+                                   class="btn btn-sm btn-view" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">No inventory items found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Scan -->
+<div class="card mt-4 animate-in delay-3">
+    <div class="card-header">
+        <h5><i class="bi bi-upc-scan"></i> Quick Barcode Scan</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" action="{{ url_for('inventory_bp.list_inventory') }}">
+            <div class="input-group">
+                <input type="text" name="sku" class="form-control" data-scanner="true"
+                       placeholder="Scan or enter serial number..." autofocus>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

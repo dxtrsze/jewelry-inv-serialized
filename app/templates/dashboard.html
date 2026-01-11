@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="animate-in">
+    <h1 class="mb-4"><i class="bi bi-speedometer2" style="color: var(--primary-gold-dark);"></i> Dashboard</h1>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card animate-in delay-1">
+            <div class="card-subtitle">Total Items</div>
+            <div class="card-title" id="total-items">{{ stats.total_items }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card animate-in delay-2">
+            <div class="card-subtitle">Total Value</div>
+            <div class="card-title" id="total-value">{{ stats.total_value|currency }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card animate-in delay-3">
+            <div class="card-subtitle">In Stock</div>
+            <div class="card-title" id="in-stock">{{ stats.in_stock }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card animate-in delay-4">
+            <div class="card-subtitle">Total Sales</div>
+            <div class="card-title" id="total-sales">{{ stats.total_sales|currency }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Items by Location -->
+    <div class="col-md-6 animate-in delay-1">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-geo-alt"></i> Items by Location</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Location</th>
+                            <th class="text-end">Count</th>
+                            <th class="text-end">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for location in stats.by_location %}
+                        <tr>
+                            <td>{{ location.location }}</td>
+                            <td class="text-end">{{ location.count }}</td>
+                            <td class="text-end">{{ location.value|currency }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Items by Category -->
+    <div class="col-md-6 animate-in delay-2">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-tags"></i> Items by Category</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th class="text-end">Count</th>
+                            <th class="text-end">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for category in stats.by_category %}
+                        <tr>
+                            <td>{{ category.category }}</td>
+                            <td class="text-end">{{ category.count }}</td>
+                            <td class="text-end">{{ category.value|currency }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Recent Sales -->
+    <div class="col-md-6 animate-in delay-3">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-cart3"></i> Recent Sales</h5>
+            </div>
+            <div class="card-body">
+                {% if stats.recent_sales %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Transaction #</th>
+                                <th>Date</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sale in stats.recent_sales %}
+                            <tr>
+                                <td><a href="{{ url_for('sales_bp.view_sale', tnx_number=sale.tnx_number) }}"><code>{{ sale.tnx_number }}</code></a></td>
+                                <td>{{ sale.sold_date|date_format if sale.sold_date else '-' }}</td>
+                                <td class="text-end">{{ sale.total_sales|currency }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No recent sales</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transfers -->
+    <div class="col-md-6 animate-in delay-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-arrow-left-right"></i> Recent Transfers</h5>
+            </div>
+            <div class="card-body">
+                {% if stats.recent_transfers %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Serial #</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transfer in stats.recent_transfers %}
+                            <tr>
+                                <td><a href="{{ url_for('inventory_bp.view_inventory', serial_number=transfer.serial_number) }}"><code>{{ transfer.serial_number }}</code></a></td>
+                                <td>{{ transfer.from_location }}</td>
+                                <td>{{ transfer.to_location }}</td>
+                                <td>{{ transfer.transfer_date|date_format }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No recent transfers</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-refresh dashboard every 30 seconds
+setTimeout(function() {
+    location.reload();
+}, 30000);
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer History - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-clock-history"></i> Transfer History</h1>
+    <a href="{{ url_for('transfer_bp.transfer') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> New Transfer
+    </a>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label for="from_location" class="form-label">From Location</label>
+                <select name="from_location" id="from_location" class="form-select">
+                    <option value="">All Locations</option>
+                    {% for loc in from_locations %}
+                    <option value="{{ loc }}" {% if loc == selected_from %}selected{% endif %}>{{ loc }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="to_location" class="form-label">To Location</label>
+                <select name="to_location" id="to_location" class="form-select">
+                    <option value="">All Locations</option>
+                    {% for loc in to_locations %}
+                    <option value="{{ loc }}" {% if loc == selected_to %}selected{% endif %}>{{ loc }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-funnel"></i> Apply Filters
+                </button>
+                <a href="{{ url_for('transfer_bp.history') }}" class="btn btn-outline-secondary ms-2">
+                    <i class="bi bi-x-circle"></i> Clear
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Transfers Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Serial Number</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if transfers %}
+                        {% for transfer in transfers %}
+                        <tr>
+                            <td><code>{{ transfer.serial_number }}</code></td>
+                            <td>{{ transfer.from_location }}</td>
+                            <td>{{ transfer.to_location }}</td>
+                            <td>{{ transfer.transfer_date|date_format }}</td>
+                            <td>{{ transfer.notes or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No transfers found</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

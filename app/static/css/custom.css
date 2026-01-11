@@ -1,0 +1,501 @@
+/**
+ * Jewelry Inventory - Custom Enhanced Styling
+ * Warm Light Yellow Design Theme
+ */
+
+/* =====================================================
+   LOADING SPINNER
+====================================================== */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.spinner-custom {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--border-soft);
+    border-top: 4px solid var(--primary-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   BADGES - ELEGANT TAGS
+====================================================== */
+.badge-elegant {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+    color: var(--bg-rich-dark);
+}
+
+.badge-outline {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    border: 2px solid var(--border-gold);
+    color: var(--text-muted-warm);
+    background: transparent;
+}
+
+.badge-status {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.badge-status-instock {
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+    color: #2E7D32;
+}
+
+.badge-status-out {
+    background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+    color: #C62828;
+}
+
+.badge-status-transferred {
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    color: #1565C0;
+}
+
+/* =====================================================
+   EMPTY STATE
+====================================================== */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--border-gold);
+    margin-bottom: 20px;
+}
+
+.empty-state-title {
+    font-size: 1.3rem;
+    color: var(--text-rich);
+    margin-bottom: 10px;
+}
+
+.empty-state-text {
+    color: var(--text-muted-warm);
+    margin-bottom: 24px;
+}
+
+/* =====================================================
+   SEARCH BOX - ELEGANT
+====================================================== */
+.search-box {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border: 2px solid var(--border-soft);
+    border-radius: var(--radius-soft);
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 0.2rem rgba(244, 176, 0, 0.15);
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted-warm);
+    font-size: 1.1rem;
+}
+
+/* =====================================================
+   ACTION BUTTONS GROUP
+====================================================== */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+}
+
+/* =====================================================
+   MODAL ENHANCEMENTS
+====================================================== */
+.modal-content {
+    border: none;
+    border-radius: var(--radius-elegant);
+    box-shadow: var(--shadow-warm);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--bg-warm-cream) 0%, #FFF2D9 100%);
+    border-bottom: 1px solid var(--border-gold);
+    border-radius: var(--radius-elegant) var(--radius-elegant) 0 0;
+    padding: 20px 24px;
+}
+
+.modal-title {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 600;
+    color: var(--bg-rich-dark);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 20px 24px;
+}
+
+/* =====================================================
+   PAGINATION
+====================================================== */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.pagination .page-link {
+    border: 2px solid var(--border-soft);
+    border-radius: var(--radius-soft);
+    padding: 8px 16px;
+    color: var(--text-muted-warm);
+    transition: var(--transition-smooth);
+}
+
+.pagination .page-link:hover {
+    background: var(--primary-gold-light);
+    border-color: var(--primary-gold);
+    color: var(--bg-rich-dark);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+    border-color: var(--primary-gold);
+    color: var(--bg-rich-dark);
+}
+
+/* =====================================================
+   BREADCRUMB
+====================================================== */
+.breadcrumb-custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 12px 20px;
+    background: #FFFFFF;
+    border-radius: var(--radius-soft);
+    border: 1px solid var(--border-soft);
+}
+
+.breadcrumb-item {
+    color: var(--text-muted-warm);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.breadcrumb-item:hover {
+    color: var(--primary-gold-dark);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-rich);
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    color: var(--border-gold);
+}
+
+/* =====================================================
+   QUICK ACTIONS CARD
+====================================================== */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.quick-action-item {
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft-white) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-elegant);
+    padding: 24px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-rich);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.quick-action-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-warm);
+    border-color: var(--primary-gold);
+}
+
+.quick-action-item i {
+    display: block;
+    font-size: 2rem;
+    color: var(--primary-gold-dark);
+    margin-bottom: 12px;
+}
+
+.quick-action-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* =====================================================
+   FILTER CHIPS
+====================================================== */
+.filter-chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.filter-chip {
+    padding: 8px 18px;
+    border: 2px solid var(--border-soft);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted-warm);
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+    background: var(--primary-gold-light);
+    border-color: var(--primary-gold);
+    color: var(--bg-rich-dark);
+}
+
+/* =====================================================
+   SCROLL TO TOP BUTTON
+====================================================== */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+    border: none;
+    border-radius: 50%;
+    color: var(--bg-rich-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-warm);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    z-index: 999;
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top:hover {
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+   TOOLTIP CUSTOM
+====================================================== */
+.tooltip-custom {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-custom::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    background: var(--bg-rich-dark);
+    color: var(--text-light);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    margin-bottom: 8px;
+}
+
+.tooltip-custom:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================================
+   PROGRESS BAR
+====================================================== */
+.progress-custom {
+    height: 8px;
+    background: var(--border-soft);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.progress-bar-custom {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+    border-radius: 50px;
+    transition: width 0.6s ease;
+}
+
+/* =====================================================
+   DATA TABLE WITH ACTIONS
+====================================================== */
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions .btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+.table-actions .btn-view {
+    background: var(--primary-gold-light);
+    color: var(--bg-rich-dark);
+}
+
+.table-actions .btn-edit {
+    background: #E3F2FD;
+    color: #1565C0;
+}
+
+.table-actions .btn-delete {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+/* =====================================================
+   DATE RANGE PICKER ENHANCEMENTS
+====================================================== */
+.date-range-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.date-range-container input {
+    flex: 1;
+    min-width: 150px;
+}
+
+.date-range-separator {
+    color: var(--text-muted-warm);
+    font-weight: 500;
+}
+
+/* =====================================================
+   INFO CARD WITH ICON
+====================================================== */
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft-white) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-elegant);
+    margin-bottom: 16px;
+}
+
+.info-card-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-gold-light);
+    border-radius: 50%;
+    font-size: 1.3rem;
+    color: var(--primary-gold-dark);
+}
+
+.info-card-content h6 {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    color: var(--text-muted-warm);
+    font-weight: 500;
+}
+
+.info-card-content p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-rich);
+}
+
+/* =====================================================
+   RESPONSIVE ADJUSTMENTS
+====================================================== */
+@media (max-width: 768px) {
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons .btn {
+        width: 100%;
+    }
+
+    .scroll-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}

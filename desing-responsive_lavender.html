@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coursue Dashboard</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+/* =======================
+   DESIGN TOKENS
+======================= */
+:root {
+  --primary: #6C63FF;
+  --primary-soft: #ECEBFF;
+  --bg-main: #F8F9FB;
+  --bg-card: #FFFFFF;
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.05);
+  --transition: all .25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* =======================
+   LAYOUT
+======================= */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =======================
+   SIDEBAR
+======================= */
+.sidebar {
+  width: 260px;
+  background: #fff;
+  padding: 25px;
+  border-right: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav a.active,
+.nav a:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* =======================
+   MAIN
+======================= */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* =======================
+   HEADER
+======================= */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.search {
+  width: 420px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =======================
+   HERO
+======================= */
+.hero {
+  background: var(--primary);
+  color: #fff;
+  padding: 35px;
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 700;
+  max-width: 420px;
+}
+
+.hero button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hero button:hover {
+  transform: scale(1.05);
+}
+
+/* =======================
+   COURSE TAGS
+======================= */
+.tags {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tag {
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* =======================
+   CONTINUE WATCHING
+======================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+/* =======================
+   LESSON TABLE
+======================= */
+.table {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 1fr;
+  padding: 12px;
+  align-items: center;
+}
+
+.table-header {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.done {
+  background: #DCFCE7;
+  color: var(--success);
+}
+
+.progress {
+  background: #FEF3C7;
+  color: var(--warning);
+}
+
+/* =======================
+   RIGHT PANEL
+======================= */
+.right {
+  width: 300px;
+  margin-left: 25px;
+}
+
+.stat,
+.mentor-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.progress-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 10px solid var(--primary-soft);
+  border-top-color: var(--primary);
+  margin: auto;
+  animation: spin 1.5s ease;
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 1024px) {
+  .right { display: none; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px; }
+  .search { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">Coursue</div>
+    <nav class="nav">
+      <a class="active"><i class="fa fa-home"></i> Dashboard</a>
+      <a><i class="fa fa-book"></i> Lesson</a>
+      <a><i class="fa fa-tasks"></i> Task</a>
+      <a><i class="fa fa-users"></i> Group</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="header">
+      <input class="search" placeholder="Search your course..." />
+      <div class="user">
+        <i class="fa fa-bell"></i>
+        <strong>Jason Ranti</strong>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Sharpen Your Skills with Professional Online Courses</h1>
+      <button>Join Now →</button>
+    </section>
+
+    <div class="tags">
+      <div class="tag">UI/UX Design</div>
+      <div class="tag">Branding</div>
+      <div class="tag">Front End</div>
+    </div>
+
+    <section class="cards">
+      <div class="card">
+        <img src="https://picsum.photos/400/300?1">
+        <div class="card-content">
+          <h3>Front-End Developer Guide</h3>
+          <small>Leonardo Samsul</small>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/400/300?2">
+        <div class="card-content">
+          <h3>UI/UX Design Optimization</h3>
+          <small>Bayu Salto</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="table">
+      <div class="table-header">
+        <div>Mentor</div><div>Type</div><div>Description</div><div>Status</div>
+      </div>
+      <div class="table-row">
+        <div>Padhang Satrio</div>
+        <div>UI/UX</div>
+        <div>Understand UI/UX Design</div>
+        <div class="status done">Done</div>
+      </div>
+      <div class="table-row">
+        <div>Leonardo Samsul</div>
+        <div>Frontend</div>
+        <div>React Basics</div>
+        <div class="status progress">Progress</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right">
+    <div class="stat">
+      <div class="progress-ring"></div>
+      <p style="text-align:center;margin-top:10px;">32% Complete</p>
+    </div>
+
+    <div class="mentor-box">
+      <h4>Your Mentor</h4>
+      <p>Padhang Satrio</p>
+    </div>
+  </aside>
+
+</div>
+
+</body>
+</html>

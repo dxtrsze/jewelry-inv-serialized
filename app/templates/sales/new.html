@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}New Sale - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-cart-plus"></i> New Sale</h4>
+            </div>
+            <div class="card-body">
+                <!-- Scanner Input -->
+                <div class="mb-4">
+                    <label class="form-label">Add Item (Scan or Enter Serial Number)</label>
+                    <div class="input-group">
+                        <input type="text" id="scan-input" class="form-control" data-scanner="true"
+                               placeholder="Scan barcode or enter serial number..." autofocus>
+                        <button class="btn btn-primary" onclick="addItemToCart()">
+                            <i class="bi bi-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cart Table -->
+                <h5 class="mb-3">Cart ({{ cart|length }} items)</h5>
+                <div class="table-responsive">
+                    <table class="table" id="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Serial #</th>
+                                <th>SKU</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if cart %}
+                                {% for item in cart %}
+                                <tr data-serial="{{ item.serial_number }}">
+                                    <td><code>{{ item.serial_number }}</code></td>
+                                    <td>{{ item.sku }}</td>
+                                    <td>{{ item.category }}</td>
+                                    <td>{{ item.type }}</td>
+                                    <td>{{ item.price|currency }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-danger"
+                                                onclick="removeItemFromCart('{{ item.serial_number }}')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">No items in cart</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="4" class="text-end">Total:</th>
+                                <th id="cart-total">Php {{ cart|sum(attribute='price')|round(2) }}</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-check-circle"></i> Complete Sale</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="customer_name" class="form-label">Customer Name (Optional)</label>
+                    <input type="text" class="form-control" id="customer_name"
+                           placeholder="Enter customer name">
+                </div>
+
+                <div class="alert alert-info">
+                    <div class="d-flex justify-content-between">
+                        <span>Items:</span>
+                        <strong>{{ cart|length }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Total:</span>
+                        <strong>Php {{ cart|sum(attribute='price')|round(2) }}</strong>
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-success btn-lg" onclick="completeSale()"
+                            {% if not cart %}disabled{% endif %}>
+                        <i class="bi bi-check-circle"></i> Complete Sale
+                    </button>
+                </div>
+
+                <div class="mt-3 text-center">
+                    <a href="{{ url_for('sales_bp.list_sales') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="bi bi-info-circle"></i> Scanner Help</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>Scan item barcode to add to cart</li>
+                    <li>Review cart contents</li>
+                    <li>Enter customer name (optional)</li>
+                    <li>Click Complete Sale</li>
+                </ol>
+                <div class="alert alert-warning">
+                    <small><i class="bi bi-exclamation-triangle"></i> Scanned items must be "In Stock" to be added.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function addItemToCart() {
+    const serialNumber = document.getElementById('scan-input').value.trim();
+
+    if (!serialNumber) {
+        alert('Please enter or scan a serial number');
+        return;
+    }
+
+    try {
+        const response = await fetch('/sales/api/add-item', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ serial_number: serialNumber })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            location.reload();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+
+    document.getElementById('scan-input').value = '';
+    document.getElementById('scan-input').focus();
+}
+
+async function removeItemFromCart(serialNumber) {
+    if (!confirm('Remove this item from cart?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/sales/api/remove-item', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ serial_number: serialNumber })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            location.reload();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+}
+
+async function completeSale() {
+    const customerName = document.getElementById('customer_name').value.trim();
+
+    if (!confirm('Are you sure you want to complete this sale?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/sales/api/complete', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ customer_name: customerName })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert('Sale completed successfully!\nTransaction #: ' + result.tnx_number);
+            window.location.href = '/sales/' + result.tnx_number;
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+}
+
+// Auto-focus on scan input
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('scan-input').focus();
+});
+</script>
+{% endblock %}

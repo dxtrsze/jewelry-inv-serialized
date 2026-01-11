@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer Inventory - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-arrow-left-right"></i> Transfer Inventory</h4>
+            </div>
+            <div class="card-body">
+                <!-- Scanner Input -->
+                <div class="mb-4">
+                    <label class="form-label">Scan or Enter Serial Number</label>
+                    <div class="input-group">
+                        <input type="text" id="scan-input" class="form-control" data-scanner="true"
+                               placeholder="Scan barcode or enter serial number..." autofocus>
+                        <button class="btn btn-primary" onclick="lookupItem()">
+                            <i class="bi bi-search"></i> Lookup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item Preview (hidden by default) -->
+                <div id="item-preview" class="alert alert-info" style="display: none;">
+                    <h5><i class="bi bi-box-seam"></i> Item Details</h5>
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <th width="30%">Serial #:</th>
+                            <td id="preview-serial"></td>
+                        </tr>
+                        <tr>
+                            <th>SKU:</th>
+                            <td id="preview-sku"></td>
+                        </tr>
+                        <tr>
+                            <th>Category:</th>
+                            <td id="preview-category"></td>
+                        </tr>
+                        <tr>
+                            <th>Type:</th>
+                            <td id="preview-type"></td>
+                        </tr>
+                        <tr>
+                            <th>Current Location:</th>
+                            <td id="preview-location"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Transfer Form (hidden by default) -->
+                <form id="transfer-form" style="display: none;">
+                    <input type="hidden" id="transfer-serial" name="serial_number">
+                    <input type="hidden" id="transfer-from" name="from_location">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="transfer-to" class="form-label">To Location *</label>
+                                <select class="form-select" name="to_location" id="transfer-to" required>
+                                    <option value="">Select Location</option>
+                                    <option value="Store A">Store A</option>
+                                    <option value="Store B">Store B</option>
+                                    <option value="Warehouse">Warehouse</option>
+                                    <option value="Online">Online</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" name="notes" id="notes" rows="1"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-arrow-right"></i> Execute Transfer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="bi bi-info-circle"></i> Transfer Instructions</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>Scan or enter the serial number of the item to transfer</li>
+                    <li>Verify the item details</li>
+                    <li>Select the destination location</li>
+                    <li>Click Execute Transfer to complete</li>
+                </ol>
+                <div class="alert alert-warning">
+                    <small><i class="bi bi-exclamation-triangle"></i> Only items with status "In Stock" can be transferred.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function lookupItem() {
+    const serialNumber = document.getElementById('scan-input').value.trim();
+
+    if (!serialNumber) {
+        alert('Please enter or scan a serial number');
+        return;
+    }
+
+    try {
+        const response = await fetch('/transfer/api/validate?serial=' + encodeURIComponent(serialNumber));
+        const result = await response.json();
+
+        if (result.valid) {
+            // Show item details
+            document.getElementById('preview-serial').textContent = result.serial_number;
+            document.getElementById('preview-sku').textContent = result.sku;
+            document.getElementById('preview-category').textContent = result.category;
+            document.getElementById('preview-type').textContent = result.type;
+            document.getElementById('preview-location').textContent = result.location;
+
+            // Set form values
+            document.getElementById('transfer-serial').value = result.serial_number;
+            document.getElementById('transfer-from').value = result.location;
+
+            // Show preview and form
+            document.getElementById('item-preview').style.display = 'block';
+            document.getElementById('transfer-form').style.display = 'block';
+        } else {
+            alert('Error: ' + result.error);
+            document.getElementById('item-preview').style.display = 'none';
+            document.getElementById('transfer-form').style.display = 'none';
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+}
+
+document.getElementById('transfer-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        const response = await fetch('/transfer/api/execute', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert(result.message);
+            // Reset form
+            document.getElementById('scan-input').value = '';
+            document.getElementById('item-preview').style.display = 'none';
+            document.getElementById('transfer-form').style.display = 'none';
+            document.getElementById('scan-input').focus();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+});
+
+// Auto-focus on scan input
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('scan-input').focus();
+});
+</script>
+{% endblock %}

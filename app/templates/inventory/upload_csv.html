@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Upload CSV - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-upload"></i> Bulk Upload Inventory via CSV</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select CSV File *</label>
+                        <input type="file" class="form-control" name="file" id="file"
+                               accept=".csv" required>
+                        <div class="form-text">Maximum file size: 16MB</div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> CSV Format Requirements:</h6>
+                        <p class="mb-1">Required columns:</p>
+                        <ul class="mb-0">
+                            <li><code>serial_number</code> - Unique identifier</li>
+                            <li><code>sku</code> - Stock keeping unit</li>
+                            <li><code>category</code> - Item category</li>
+                            <li><code>type</code> - Item type</li>
+                            <li><code>acquired_date</code> - Date (YYYY-MM-DD format)</li>
+                            <li><code>price</code> - Price (decimal)</li>
+                            <li><code>location</code> - Store location</li>
+                        </ul>
+                        <p class="mb-1 mt-2">Optional columns:</p>
+                        <ul class="mb-0">
+                            <li><code>description</code> - Item description</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('inventory_bp.list_inventory') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-upload"></i> Upload CSV
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-file-earmark-spreadsheet"></i> Sample CSV</h5>
+            </div>
+            <div class="card-body">
+                <p>Download a sample CSV file to see the expected format:</p>
+                <a href="{{ url_for('static', filename='sample.csv') }}" class="btn btn-outline-primary" download>
+                    <i class="bi bi-download"></i> Download Sample
+                </a>
+
+                <hr>
+
+                <h6>Example:</h6>
+                <pre class="bg-light p-2 rounded"><code>serial_number,sku,category,type,acquired_date,price,description,location
+SN001,SKU001,Necklace,Gold,2025-01-01,150.00,Gold chain,Store A
+SN002,SKU002,Bracelet,Silver,2025-01-02,75.50,Silver band,Store B</code></pre>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="bi bi-exclamation-triangle"></i> Important Notes</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Serial numbers must be unique</li>
+                    <li>Duplicate serial numbers will cause import to fail</li>
+                    <li>Dates must be in YYYY-MM-DD format</li>
+                    <li>Prices must be positive numbers</li>
+                    <li>All rows are validated before import</li>
+                    <li>Import is all-or-nothing (transaction rollback)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

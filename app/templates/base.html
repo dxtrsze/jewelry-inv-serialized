@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Jewelry Inventory{% endblock %}</title>
+
+    <!-- Google Fonts - Crimson Pro (elegant serif) & Outfit (modern sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+
+    <style>
+        /* =====================================================
+           WARM LIGHT YELLOW DESIGN TOKENS
+        ====================================================== */
+        :root {
+            --bg-warm-cream: #FFF6E1;
+            --bg-soft-white: #FFFDF8;
+            --bg-rich-dark: #1A1814;
+
+            --primary-gold: #F4B000;
+            --primary-gold-dark: #D89C00;
+            --primary-gold-light: #FFF2D9;
+
+            --text-rich: #1B1B1B;
+            --text-muted-warm: #8B7355;
+            --text-light: #FFFFFF;
+
+            --border-gold: #EAD8AA;
+            --border-soft: #F5E6C8;
+
+            --radius-elegant: 20px;
+            --radius-rounded: 50px;
+            --radius-soft: 12px;
+
+            --shadow-warm: 0 12px 40px rgba(244, 176, 0, 0.12);
+            --shadow-elegant: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-card: 0 8px 32px rgba(26, 24, 20, 0.06);
+
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* =====================================================
+           BASE STYLES
+        ====================================================== */
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-soft-white) 0%, var(--bg-warm-cream) 100%);
+            color: var(--text-rich);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-weight: 600;
+            color: var(--bg-rich-dark);
+        }
+
+        .main-content {
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        /* =====================================================
+           NAVIGATION - ELEGANT WARM HEADER
+        ====================================================== */
+        .navbar {
+            background: linear-gradient(135deg, var(--bg-warm-cream) 0%, #FFF2D9 100%);
+            border-bottom: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-elegant);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--bg-rich-dark) !important;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+        }
+
+        .navbar-toggler {
+            border: 2px solid var(--border-gold);
+            border-radius: var(--radius-soft);
+            padding: 8px 12px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem rgba(244, 176, 0, 0.25);
+        }
+
+        .nav-link {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            color: var(--text-muted-warm) !important;
+            font-size: 0.95rem;
+            padding: 10px 16px !important;
+            border-radius: var(--radius-soft);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--bg-rich-dark) !important;
+            background: var(--primary-gold-light);
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+            color: var(--primary-gold-dark);
+        }
+
+        /* =====================================================
+           CARDS - ELEGANT WITH WARM ACCENTS
+        ====================================================== */
+        .card {
+            border: none;
+            border-radius: var(--radius-elegant);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 24px;
+            background: #FFFFFF;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-warm);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--bg-warm-cream) 0%, #FFF2D9 100%);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 20px 24px;
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-weight: 600;
+            color: var(--bg-rich-dark);
+        }
+
+        .card-header h5 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .card-header i {
+            color: var(--primary-gold-dark);
+            margin-right: 8px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* =====================================================
+           STATISTICS CARDS - SPECIAL STYLING
+        ====================================================== */
+        .stat-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft-white) 100%);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-elegant);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-dark));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-warm);
+        }
+
+        .stat-card .card-subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted-warm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .card-title {
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold-dark) 0%, var(--bg-rich-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* =====================================================
+           BUTTONS - ELEGANT ROUNDED
+        ====================================================== */
+        .btn {
+            border-radius: var(--radius-soft);
+            padding: 10px 24px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+            color: var(--bg-rich-dark);
+            box-shadow: 0 4px 12px rgba(244, 176, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 176, 0, 0.4);
+            background: linear-gradient(135deg, var(--primary-gold-dark) 0%, #C28A00 100%);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--border-gold);
+            color: var(--text-muted-warm);
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gold-light);
+            border-color: var(--primary-gold);
+            color: var(--bg-rich-dark);
+        }
+
+        /* =====================================================
+           TABLES - CLEAN WITH WARM ACCENTS
+        ====================================================== */
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--bg-warm-cream) 0%, #FFF2D9 100%);
+            border-bottom: 2px solid var(--border-gold);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bg-rich-dark);
+            padding: 16px;
+        }
+
+        .table tbody tr {
+            transition: var(--transition-smooth);
+        }
+
+        .table tbody tr:hover {
+            background: var(--bg-soft-white);
+        }
+
+        .table td {
+            border-bottom: 1px solid var(--border-soft);
+            padding: 16px;
+            vertical-align: middle;
+        }
+
+        .table a {
+            color: var(--primary-gold-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .table a:hover {
+            color: var(--bg-rich-dark);
+        }
+
+        code {
+            background: var(--bg-warm-cream);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--bg-rich-dark);
+            border: 1px solid var(--border-gold);
+        }
+
+        /* =====================================================
+           ALERTS - WARM THEMED
+        ====================================================== */
+        .alert {
+            border-radius: var(--radius-soft);
+            border: none;
+            padding: 16px 20px;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            color: #2E7D32;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+            color: #C62828;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            color: #1565C0;
+        }
+
+        /* =====================================================
+           SCANNER INPUT STYLING
+        ====================================================== */
+        input[data-scanner="true"] {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 2px solid var(--border-gold);
+            border-radius: var(--radius-soft);
+            padding: 12px 16px;
+            transition: var(--transition-smooth);
+        }
+
+        input[data-scanner="true"]:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 0.2rem rgba(244, 176, 0, 0.25);
+        }
+
+        input.scanner-success {
+            border-color: #4CAF50 !important;
+            box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25) !important;
+            animation: pulse 0.5s;
+        }
+
+        input.scanner-error {
+            border-color: #F44336 !important;
+            box-shadow: 0 0 0 0.2rem rgba(244, 67, 54, 0.25) !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* =====================================================
+           FORMS - ELEGANT STYLING
+        ====================================================== */
+        .form-control, .form-select {
+            border: 2px solid var(--border-soft);
+            border-radius: var(--radius-soft);
+            padding: 12px 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 0.2rem rgba(244, 176, 0, 0.15);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--bg-rich-dark);
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+        footer {
+            background: linear-gradient(135deg, var(--bg-rich-dark) 0%, #2C2A24 100%);
+            color: var(--text-light);
+            border-top: 4px solid var(--primary-gold);
+            margin-top: auto;
+        }
+
+        footer .text-muted {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* =====================================================
+           ANIMATIONS
+        ====================================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .main-content {
+                padding-top: 24px;
+                padding-bottom: 40px;
+            }
+
+            .stat-card .card-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-gem"></i> Jewelry Inventory
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('inventory_bp.list_inventory') }}">
+                            <i class="bi bi-box-seam"></i> Inventory
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('sales_bp.list_sales') }}">
+                            <i class="bi bi-cart3"></i> Sales
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('transfer_bp.transfer') }}">
+                            <i class="bi bi-arrow-left-right"></i> Transfer
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-3 bg-light text-center">
+        <div class="container">
+            <p class="text-muted mb-0">
+                <small>Jewelry Inventory Management System &copy; 2025</small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scanner.js - Barcode scanner detection -->
+    <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

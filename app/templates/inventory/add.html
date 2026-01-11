@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Add Inventory Item - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-plus-circle"></i> Add New Inventory Item</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="serial_number" class="form-label">Serial Number *</label>
+                                <input type="text" class="form-control" name="serial_number" id="serial_number"
+                                       data-scanner="true" required autofocus>
+                                <div class="form-text">Unique identifier for this item</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="sku" class="form-label">SKU *</label>
+                                <input type="text" class="form-control" name="sku" id="sku" required>
+                                <div class="form-text">Stock keeping unit</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category *</label>
+                                <select class="form-select" name="category" id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Necklace">Necklace</option>
+                                    <option value="Bracelet">Bracelet</option>
+                                    <option value="Ring">Ring</option>
+                                    <option value="Earrings">Earrings</option>
+                                    <option value="Pendant">Pendant</option>
+                                    <option value="Watch">Watch</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="type" class="form-label">Type *</label>
+                                <select class="form-select" name="type" id="type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Gold">Gold</option>
+                                    <option value="Silver">Silver</option>
+                                    <option value="Platinum">Platinum</option>
+                                    <option value="Diamond">Diamond</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="acquired_date" class="form-label">Acquired Date *</label>
+                                <input type="date" class="form-control" name="acquired_date" id="acquired_date" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Price *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" name="price" id="price"
+                                           step="0.01" min="0" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location *</label>
+                        <select class="form-select" name="location" id="location" required>
+                            <option value="">Select Location</option>
+                            <option value="Store A">Store A</option>
+                            <option value="Store B">Store B</option>
+                            <option value="Warehouse">Warehouse</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" name="description" id="description" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('inventory_bp.list_inventory') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Add Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-info-circle"></i> Barcode Scanner</h5>
+            </div>
+            <div class="card-body">
+                <p>Use your USB barcode scanner to quickly enter the serial number:</p>
+                <ol>
+                    <li>Click on the Serial Number field</li>
+                    <li>Scan the barcode</li>
+                    <li>The form will auto-submit when detected</li>
+                </ol>
+                <div class="alert alert-info">
+                    <small><i class="bi bi-lightbulb"></i> The system automatically detects scanner input and submits the form.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

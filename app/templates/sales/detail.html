@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}{{ sale.tnx_number }} - Jewelry Inventory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-receipt"></i> Sale Details: {{ sale.tnx_number }}</h1>
+    <a href="{{ url_for('sales_bp.list_sales') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Sales
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-info-circle"></i> Sale Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="40%">Transaction #:</th>
+                        <td><code>{{ sale.tnx_number }}</code></td>
+                    </tr>
+                    <tr>
+                        <th>Customer:</th>
+                        <td>{{ sale.customer_name or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date:</th>
+                        <td>{{ sale.sold_date|date_format if sale.sold_date else '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Status:</th>
+                        <td>
+                            {% if sale.status == 'Completed' %}
+                                <span class="badge bg-success">{{ sale.status }}</span>
+                            {% elif sale.status == 'Pending' %}
+                                <span class="badge bg-warning">{{ sale.status }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ sale.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Total:</th>
+                        <td><strong>{{ sale.total_sales|currency }}</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-list-ul"></i> Line Items</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Serial #</th>
+                                <th>SKU</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for detail in details %}
+                            <tr>
+                                <td><code>{{ detail.serial_number }}</code></td>
+                                <td>{{ detail.sku }}</td>
+                                <td>{{ detail.amount|currency }}</td>
+                                <td>
+                                    {% if detail.status == 'Sold' %}
+                                        <span class="badge bg-success">{{ detail.status }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">{{ detail.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if detail.status == 'Sold' %}
+                                    <button class="btn btn-sm btn-outline-warning"
+                                            onclick="returnItem({{ detail.id }})">
+                                        <i class="bi bi-arrow-counterclockwise"></i> Return
+                                    </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2" class="text-end">Total:</th>
+                                <th colspan="3">{{ sale.total_sales|currency }}</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function returnItem(detailId) {
+    if (!confirm('Return this item? It will be marked as returned and added back to inventory.')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/sales/api/return-item', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ detail_id: detailId })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Error: ' + error.message);
+    }
+}
+</script>
+{% endblock %}
