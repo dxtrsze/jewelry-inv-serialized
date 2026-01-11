@@ -2,41 +2,10 @@
 
 {% block title %}Sales History - Jewelry Inventory{% endblock %}
 
-{% block extra_css %}
-<style>
-.status-completed {
-    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
-    color: #2E7D32;
-    padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.status-pending {
-    background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
-    color: #F57C00;
-    padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.status-cancelled {
-    background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
-    color: #C62828;
-    padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="animate-in">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1><i class="bi bi-cart3" style="color: var(--primary-gold-dark);"></i> Sales History</h1>
+        <h1><i class="bi bi-cart3 icon-gold"></i> Sales History</h1>
         <a href="{{ url_for('sales_bp.new_sale') }}" class="btn btn-primary">
             <i class="bi bi-plus-circle"></i> New Sale
         </a>
